@@ -1,0 +1,44 @@
+[project]
+name = "lossmemory"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "celery>=5.6.3",
+    "django>=6.0.6",
+    "django-filter>=25.2",
+    "djangorestframework>=3.17.1",
+    "drf-spectacular>=0.29.0",
+    "google-genai>=2.8.0",
+    "langfuse>=4.7.1",
+    "opentelemetry-api>=1.42.1",
+    "opentelemetry-sdk>=1.42.1",
+    "pgvector>=0.4.2",
+    "psycopg[binary]>=3.3.4",
+    "redis>=8.0.0",
+]
+
+[tool.mypy]
+python_version = "3.14"
+check_untyped_defs = true
+ignore_missing_imports = true
+exclude = ["memory/migrations/"]
+disable_error_code = ["var-annotated"]
+
+[tool.ty.src]
+include = ["config", "memory"]
+exclude = ["memory/migrations"]
+
+[tool.ty.analysis]
+replace-imports-with-any = ["django.**"]
+
+[dependency-groups]
+dev = [
+    "factory-boy>=3.3.3",
+    "mypy>=2.1.0",
+    "pytest>=9.0.3",
+    "pytest-django>=4.12.0",
+    "ruff>=0.15.16",
+    "ty>=0.0.44",
+]
